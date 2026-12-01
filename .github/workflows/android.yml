@@ -36,6 +36,8 @@ jobs:
         with:
           flutter-version: '3.38.9'
           channel: stable
+          cache: true
+      - uses: gradle/actions/setup-gradle@v4
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
@@ -83,8 +85,9 @@ jobs:
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
-          target: google_apis
+          target: default
           arch: x86_64
           profile: pixel_6
           disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
           script: python app/android/tests/recorrido.py

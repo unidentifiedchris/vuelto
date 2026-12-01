@@ -75,6 +75,8 @@ def launch():
 def main():
     adb("reverse", "tcp:8000", "tcp:8000")
     adb("install", "-r", "dist/vuelto.apk", timeout=90)
+    shell("settings", "put", "global", "hide_error_dialogs", "1")
+    shell("am", "force-stop", "com.android.launcher3")
     launch()
     wait_label("Inicia sesión")
     print("El APK abre la pantalla de acceso.", flush=True)
@@ -98,9 +100,14 @@ def main():
     print("La sesión se conserva al volver a abrir la app.", flush=True)
     tap("Movimientos")
     tap("Exportar CSV")
-    wait_label("vuelto-historial.csv")
+    wait_label("vuelto-historial")
     tap("Save", "Guardar")
-    wait_label("CSV guardado")
+    wait_label("Movimientos")
+    exported = shell("find", "/sdcard/Download", "-iname", "vuelto-historial*.csv")
+    paths = [path for path in exported.splitlines() if path.endswith(".csv")]
+    assert len(paths) == 1, exported
+    content = shell("cat", paths[0])
+    assert "Categoría" in content and "Proyecto de fotografía" in content, content
     print("APK instalado, acceso Pro, balance en USD, informe, sesión al reabrir y CSV guardado verificados.")
 
 
