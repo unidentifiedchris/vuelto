@@ -1,5 +1,3 @@
-import 'dart:ui' show FontFeature;
-
 import 'package:flutter/material.dart';
 
 const ivory = Color(0xFFF7F4EC);
@@ -27,7 +25,7 @@ ThemeData buildTheme() {
     useMaterial3: true,
     colorScheme: scheme,
     scaffoldBackgroundColor: ivory,
-    appBarTheme: const AppBarTheme(
+    appBarTheme: const AppBarThemeData(
       backgroundColor: ivory, foregroundColor: ink, scrolledUnderElevation: 0,
     ),
     navigationBarTheme: const NavigationBarThemeData(
@@ -37,7 +35,7 @@ ThemeData buildTheme() {
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(minimumSize: const Size(0, 52)),
     ),
-    inputDecorationTheme: const InputDecorationTheme(
+    inputDecorationTheme: const InputDecorationThemeData(
       filled: true,
       fillColor: paper,
       border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(16))),

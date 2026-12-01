@@ -13,8 +13,8 @@ jobs:
     name: Pruebas del servidor
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
       - run: python -m pip install -r servidor/requirements-dev.txt
@@ -27,14 +27,14 @@ jobs:
       run:
         working-directory: app
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.50.1'
+          flutter-version: '3.38.9'
           channel: stable
       - run: flutter pub get
       - run: flutter analyze
@@ -49,7 +49,7 @@ jobs:
           cp build/app/outputs/flutter-apk/app-release.apk ../dist/vuelto-va.apk
           cd ../dist
           sha256sum vuelto-va.apk > vuelto-va.apk.sha256
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: vuelto-va-android
           path: dist/

@@ -56,7 +56,7 @@ python -m pip install -r servidor/requirements-dev.txt
 (cd servidor && python -m pytest -q)
 ```
 
-Con Flutter 3.50.1 y las herramientas de compilación de Android instaladas:
+Con Flutter 3.38.9 y las herramientas de compilación de Android instaladas:
 
 ```sh
 cd app

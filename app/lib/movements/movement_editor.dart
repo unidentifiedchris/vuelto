@@ -10,7 +10,7 @@ import 'movement.dart';
 enum MovementChange { saved, deleted }
 
 Future<MovementChange?> openMovement(
-  BuildContext context, MovementService service, String currency, {Movement? movement},
+  BuildContext context, MovementService service, String currency, {Movement? movement}
 ) => showModalBottomSheet<MovementChange>(
   context: context, isScrollControlled: true, useSafeArea: true, showDragHandle: true,
   builder: (context) => _MovementEditor(service: service, currency: currency, movement: movement),
