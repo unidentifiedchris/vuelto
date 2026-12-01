@@ -17,14 +17,27 @@ def shell(*args, timeout=20):
     return adb("shell", shlex.join(args), timeout=timeout)
 
 
+def screen():
+    shell("uiautomator", "dump", DUMP, timeout=12)
+    return ET.fromstring(shell("cat", DUMP))
+
+
+def fields():
+    nodes = [
+        node for node in screen().iter("node")
+        if node.attrib.get("class") == "android.widget.EditText"
+    ]
+    assert len(nodes) == 2, f"Se esperaban los campos de acceso. Se encontraron {len(nodes)}."
+    return nodes
+
+
 def wait_label(*labels, exact=False):
     wanted = {label.casefold() for label in labels}
     deadline = time.monotonic() + 65
     last_nodes = []
     while time.monotonic() < deadline:
         try:
-            shell("uiautomator", "dump", DUMP, timeout=12)
-            root = ET.fromstring(shell("cat", DUMP))
+            root = screen()
         except (subprocess.SubprocessError, ET.ParseError):
             continue
         last_nodes = [
@@ -45,10 +58,13 @@ def wait_label(*labels, exact=False):
     raise AssertionError(f"No apareció {labels!r}. Elementos visibles: {visible}")
 
 
-def tap(*labels):
-    node = wait_label(*labels, exact=True)
+def tap_node(node):
     x1, y1, x2, y2 = map(int, re.findall(r"\d+", node.attrib["bounds"]))
     shell("input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2))
+
+
+def tap(*labels):
+    tap_node(wait_label(*labels, exact=True))
 
 
 def launch():
@@ -61,9 +77,11 @@ def main():
     adb("install", "-r", "dist/vuelto-va.apk", timeout=90)
     launch()
     wait_label("Inicia sesión")
-    tap("Correo")
+    print("El APK abre la pantalla de acceso.", flush=True)
+    tap_node(fields()[0])
     shell("input", "text", "pro@vuelto.example")
-    tap("Contraseña")
+    shell("input", "keyevent", "4")
+    tap_node(fields()[1])
     shell("input", "text", "VueltoDemo2026!")
     shell("input", "keyevent", "4")
     tap("Entrar")
@@ -73,9 +91,11 @@ def main():
     wait_label("178,50")
     tap("Informes")
     wait_label("Comparación mensual")
+    print("Acceso Pro, balance en USD e informe disponibles.", flush=True)
     shell("am", "force-stop", PACKAGE)
     launch()
     wait_label("Este mes")
+    print("La sesión se conserva al volver a abrir la app.", flush=True)
     tap("Movimientos")
     tap("Exportar CSV")
     wait_label("vuelto-va-historial.csv")
