@@ -17,7 +17,8 @@ def shell(*args, timeout=20):
     return adb("shell", shlex.join(args), timeout=timeout)
 
 
-def wait_label(label):
+def wait_label(*labels, exact=False):
+    wanted = {label.casefold() for label in labels}
     deadline = time.monotonic() + 65
     last_nodes = []
     while time.monotonic() < deadline:
@@ -33,15 +34,19 @@ def wait_label(label):
             if key in {"text", "content-desc", "hint"} and value
         ]
         for value, node in last_nodes:
-            if label in value:
+            if wanted.intersection(value.casefold().splitlines()):
                 return node
+        if not exact:
+            for value, node in last_nodes:
+                if any(label in value.casefold() for label in wanted):
+                    return node
         time.sleep(0.3)
-    labels = list(dict.fromkeys(value for value, _ in last_nodes))
-    raise AssertionError(f"No apareció {label!r}. Elementos visibles: {labels}")
+    visible = list(dict.fromkeys(value for value, _ in last_nodes))
+    raise AssertionError(f"No apareció {labels!r}. Elementos visibles: {visible}")
 
 
-def tap(label):
-    node = wait_label(label)
+def tap(*labels):
+    node = wait_label(*labels, exact=True)
     x1, y1, x2, y2 = map(int, re.findall(r"\d+", node.attrib["bounds"]))
     shell("input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2))
 
@@ -58,9 +63,10 @@ def main():
     wait_label("Inicia sesión")
     tap("Correo")
     shell("input", "text", "pro@vuelto.example")
-    shell("input", "keyevent", "66")
+    tap("Contraseña")
     shell("input", "text", "VueltoDemo2026!")
-    shell("input", "keyevent", "66")
+    shell("input", "keyevent", "4")
+    tap("Entrar")
     wait_label("Este mes")
     wait_label("Movimientos recientes")
     tap("USD")
@@ -73,8 +79,9 @@ def main():
     tap("Movimientos")
     tap("Exportar CSV")
     wait_label("vuelto-va-historial.csv")
-    shell("input", "keyevent", "4")
-    print("APK instalado, acceso Pro, balance en USD, informe, sesión al reabrir y selector CSV verificados.")
+    tap("Save", "Guardar")
+    wait_label("CSV guardado")
+    print("APK instalado, acceso Pro, balance en USD, informe, sesión al reabrir y CSV guardado verificados.")
 
 
 if __name__ == "__main__":
