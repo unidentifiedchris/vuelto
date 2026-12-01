@@ -100,6 +100,7 @@ def test_demo_and_pro_reports(service):
     assert pro["current"]["balance_minor"] == 17850
     assert pro["previous"]["income_minor"] == 23650
     assert len(pro["current"]["categories"]) == 2
+    assert pro["balance_change_minor"] == 225
     assert client.post("/plan/trial", headers=auth).json()["pro"]
     assert client.get("/auth/me", headers=auth).json()["pro"]
     empty = client.get("/reports?currency=VES&month=2000-01", headers=auth).json()

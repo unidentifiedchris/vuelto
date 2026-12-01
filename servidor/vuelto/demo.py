@@ -44,7 +44,7 @@ def seed(path):
                     db.execute(
                         "INSERT INTO movements (account_id, request_id, kind, currency, amount_minor, category, entry_date, note, payment) "
                         "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                        (account["id"], request_id, kind, currency, amount - period * 350,
+                        (account["id"], request_id, kind, currency, amount - period * (350 if kind == "income" else 125),
                          category, day.isoformat(), note, payment),
                     )
 
