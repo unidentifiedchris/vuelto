@@ -27,7 +27,7 @@ def period(db, account_id, currency, start, categories=False):
 @router.get("/home")
 def home(db: Database, account: Account, currency: Currency):
     date = today()
-    with_snapshot(db)
+    db.execute("BEGIN")
     recent = db.execute(
         f"SELECT {FIELDS} FROM movements WHERE account_id = ? AND currency = ? ORDER BY entry_date DESC, id DESC LIMIT 5",
         (account["id"], currency),
@@ -35,6 +35,7 @@ def home(db: Database, account: Account, currency: Currency):
     return {
         "today": date.isoformat(), "summary": period(db, account["id"], currency, date.replace(day=1)),
         "recent": [dict(row) for row in recent],
+        "has_movements": db.execute("SELECT 1 FROM movements WHERE account_id = ? LIMIT 1", (account["id"],)).fetchone() is not None,
     }
 
 
@@ -42,13 +43,9 @@ def home(db: Database, account: Account, currency: Currency):
 def report(db: Database, account: Account, currency: Currency, month: str | None = None):
     start = resolve_month(month)
     pro = account["pro_since"] is not None
-    with_snapshot(db)
+    db.execute("BEGIN")
     result = {"current": period(db, account["id"], currency, start, categories=pro), "pro": pro}
     if pro:
         previous = (start - timedelta(days=1)).replace(day=1)
         result["previous"] = period(db, account["id"], currency, previous)
     return result
-
-
-def with_snapshot(db):
-    db.execute("BEGIN")
