@@ -46,12 +46,12 @@ jobs:
           signer="$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)"
           "$signer" verify --verbose build/app/outputs/flutter-apk/app-release.apk
           mkdir -p ../dist
-          cp build/app/outputs/flutter-apk/app-release.apk ../dist/vuelto-va.apk
+          cp build/app/outputs/flutter-apk/app-release.apk ../dist/vuelto.apk
           cd ../dist
-          sha256sum vuelto-va.apk > vuelto-va.apk.sha256
+          sha256sum vuelto.apk > vuelto.apk.sha256
       - uses: actions/upload-artifact@v5
         with:
-          name: vuelto-va-android
+          name: vuelto-android
           path: dist/
           if-no-files-found: error
   emulador:
@@ -66,7 +66,7 @@ jobs:
           python-version: '3.13'
       - uses: actions/download-artifact@v5
         with:
-          name: vuelto-va-android
+          name: vuelto-android
           path: dist
       - name: Levantar el servidor de prueba
         working-directory: servidor

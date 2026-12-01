@@ -68,7 +68,7 @@ class _VueltoAppState extends State<VueltoApp> {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-    title: 'Vuelto Va',
+    title: 'vuelto',
     debugShowCheckedModeBanner: false,
     navigatorKey: _navigator,
     theme: buildTheme(),
@@ -113,7 +113,7 @@ class _Shell extends StatefulWidget {
 }
 
 class _ShellState extends State<_Shell> {
-  static const _titles = ['Vuelto Va', 'Movimientos', 'Informes', 'Perfil'];
+  static const _titles = ['vuelto', 'Movimientos', 'Informes', 'Perfil'];
   final _visited = <int>{0};
   int _tab = 0;
   int _revision = 0;
@@ -140,7 +140,7 @@ class _ShellState extends State<_Shell> {
     appBar: AppBar(
       title: _tab == 0
           ? const Row(children: [BrandMark(size: 33), SizedBox(width: 10),
-              Text('Vuelto Va', style: TextStyle(fontWeight: FontWeight.w800))])
+              Text('vuelto', style: TextStyle(fontWeight: FontWeight.w800))])
           : Text(_titles[_tab], style: const TextStyle(fontWeight: FontWeight.w700)),
     ),
     body: IndexedStack(

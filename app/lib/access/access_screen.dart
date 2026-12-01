@@ -57,7 +57,7 @@ class _AccessScreenState extends State<AccessScreen> {
           children: [
             const Align(alignment: Alignment.centerLeft, child: BrandMark(size: 58)),
             const SizedBox(height: 16),
-            Text('Vuelto Va', style: type.headlineMedium?.copyWith(fontWeight: FontWeight.w800)),
+            Text('vuelto', style: type.headlineMedium?.copyWith(fontWeight: FontWeight.w800)),
             const SizedBox(height: 6),
             Text('Tus cuentas en bolívares y dólares.', style: type.bodyLarge?.copyWith(color: muted)),
             const SizedBox(height: 32),

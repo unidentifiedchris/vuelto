@@ -4,8 +4,8 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:vuelto_va/access/session.dart';
-import 'package:vuelto_va/core/api.dart';
+import 'package:vuelto/access/session.dart';
+import 'package:vuelto/core/api.dart';
 
 const demo = {'name': 'Andrea Gratis', 'email': 'gratis@vuelto.example', 'pro': false};
 

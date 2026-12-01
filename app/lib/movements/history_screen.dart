@@ -71,7 +71,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
       if (!mounted) return;
       final filterMonth = query['month'] ?? 'historial';
       final saved = await _files.invokeMethod<bool>('saveCsv', {
-        'name': 'vuelto-va-$filterMonth.csv',
+        'name': 'vuelto-$filterMonth.csv',
         'bytes': bytes,
       });
       if (mounted && saved == true) showMessage(context, 'CSV guardado');

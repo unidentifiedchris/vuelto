@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:timezone/data/latest.dart' as timezone;
-import 'package:vuelto_va/core/format.dart';
+import 'package:vuelto/core/format.dart';
 
 void main() {
   setUpAll(() async {

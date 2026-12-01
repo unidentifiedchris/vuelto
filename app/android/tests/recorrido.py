@@ -74,7 +74,7 @@ def launch():
 
 def main():
     adb("reverse", "tcp:8000", "tcp:8000")
-    adb("install", "-r", "dist/vuelto-va.apk", timeout=90)
+    adb("install", "-r", "dist/vuelto.apk", timeout=90)
     launch()
     wait_label("Inicia sesión")
     print("El APK abre la pantalla de acceso.", flush=True)
@@ -98,7 +98,7 @@ def main():
     print("La sesión se conserva al volver a abrir la app.", flush=True)
     tap("Movimientos")
     tap("Exportar CSV")
-    wait_label("vuelto-va-historial.csv")
+    wait_label("vuelto-historial.csv")
     tap("Save", "Guardar")
     wait_label("CSV guardado")
     print("APK instalado, acceso Pro, balance en USD, informe, sesión al reabrir y CSV guardado verificados.")

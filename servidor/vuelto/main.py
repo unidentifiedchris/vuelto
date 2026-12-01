@@ -12,7 +12,7 @@ def create_app(path=None):
         migrate(app.state.database)
         yield
 
-    app = FastAPI(title="Vuelto Va", lifespan=lifespan)
+    app = FastAPI(title="vuelto", lifespan=lifespan)
     app.state.database = str(path) if path is not None else database_path()
     for module in (auth, movements, reports, plan):
         app.include_router(module.router)
