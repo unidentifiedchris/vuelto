@@ -145,8 +145,6 @@ class _HistoryScreenState extends State<HistoryScreen> {
         onSelected: (chosen) => onChange(chosen.isEmpty ? null : chosen),
         child: Chip(
           label: Text(labels[value] ?? label),
-          deleteIcon: const Icon(Icons.expand_more, size: 18),
-          onDeleted: null,
           avatar: const Icon(Icons.expand_more, size: 18),
         ),
       );

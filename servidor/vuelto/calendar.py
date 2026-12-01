@@ -14,7 +14,10 @@ def resolve_month(month):
     if month is None:
         return today().replace(day=1)
     try:
-        return date.fromisoformat(f"{month}-01")
+        parsed = date.fromisoformat(f"{month}-01")
+        if not 1900 <= parsed.year <= 9998 or month != month_key(parsed):
+            raise ValueError("Mes fuera de rango")
+        return parsed
     except ValueError as error:
         raise HTTPException(422, "Elige un mes válido.") from error
 

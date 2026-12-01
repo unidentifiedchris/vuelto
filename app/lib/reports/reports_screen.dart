@@ -91,7 +91,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
             ),
           )
         else ...[
-          _comparison(current, Summary.fromJson(previousData)),
+          _comparison(current, Summary.fromJson(previousData), data['balance_change_minor'] as int),
           const SizedBox(height: 14),
           _categories((currentData['categories'] as List).cast<Json>()),
         ],
@@ -99,7 +99,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
     );
   }
 
-  Widget _comparison(Summary current, Summary previous) => _ReportPanel(
+  Widget _comparison(Summary current, Summary previous, int balanceChange) => _ReportPanel(
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -109,7 +109,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
         const Divider(height: 24),
         _period(monthName(previous.month), previous),
         const Divider(height: 24),
-        _line('Cambio del balance', current.balance - previous.balance, includePositiveSign: true),
+        _line('Cambio del balance', balanceChange, includePositiveSign: true),
       ],
     ),
   );

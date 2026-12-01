@@ -48,4 +48,5 @@ def report(db: Database, account: Account, currency: Currency, month: str | None
     if pro:
         previous = (start - timedelta(days=1)).replace(day=1)
         result["previous"] = period(db, account["id"], currency, previous)
+        result["balance_change_minor"] = result["current"]["balance_minor"] - result["previous"]["balance_minor"]
     return result

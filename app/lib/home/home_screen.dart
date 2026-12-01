@@ -37,12 +37,9 @@ class _HomeScreenState extends State<HomeScreen> {
     onRefresh: () async {
       final request = _fetch();
       setState(() => _future = request);
-      try {
-        await request;
-      } catch (_) {
-        // El estado de la pantalla muestra el error de la consulta.
+      await request.then<void>((_) {}, onError: (Object error) {
         if (mounted) setState(() {});
-      }
+      });
     },
     child: ListView(
       physics: const AlwaysScrollableScrollPhysics(),
@@ -74,15 +71,14 @@ class _HomeScreenState extends State<HomeScreen> {
       children: [
         BalanceCard(title: 'Balance del mes', summary: summary, currency: widget.currency),
         const SizedBox(height: 16),
-        if (hasMovements) add,
+
         if (recent.isEmpty)
           StatusPanel(
             message: hasMovements ? 'Todavía no tienes movimientos en esta moneda.' : 'Anota tu primer movimiento',
             icon: Icons.receipt_long_outlined,
-            action: hasMovements ? null : () => widget.openEditor(null),
-            label: 'Anotar movimiento',
-          )
-        else ...[
+          ),
+        add,
+        if (recent.isNotEmpty) ...[
           const SizedBox(height: 24),
           Text('Movimientos recientes', style: Theme.of(context).textTheme.titleLarge?.copyWith(color: ink)),
           const SizedBox(height: 10),

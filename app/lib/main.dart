@@ -59,7 +59,8 @@ class _VueltoAppState extends State<VueltoApp> {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted && session.state == SessionState.guest) {
           _navigator.currentState?.popUntil((route) => route.isFirst);
-          ScaffoldMessenger.maybeOf(_navigator.currentContext!)?.clearSnackBars();
+          final context = _navigator.currentContext;
+          if (context != null) ScaffoldMessenger.maybeOf(context)?.clearSnackBars();
         }
       });
     }
