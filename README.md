@@ -19,7 +19,7 @@ Mantén la terminal abierta mientras uses la app. Puedes abrir [la comprobación
 
 ## Instala y conecta el APK
 
-En GitHub, abre la [última compilación exitosa](https://github.com/unidentifiedchris/vuelto/actions/workflows/android.yml), descarga el artefacto **vuelto-va-android** y descomprime `vuelto-va.apk`. GitHub puede pedirte que inicies sesión para descargarlo. El APK de prueba admite Android 6 o posterior.
+En GitHub, abre la [última compilación exitosa](https://github.com/unidentifiedchris/vuelto/actions/workflows/android.yml), descarga el artefacto **vuelto-va-android** y descomprime `vuelto-va.apk`. GitHub puede pedirte que inicies sesión para descargarlo. El APK de prueba admite Android 7 o posterior.
 
 - **Emulador de Android Studio.** Instala el APK arrastrándolo a la ventana del emulador. En **Configurar servidor**, guarda `http://10.0.2.2:8000`.
 - **Teléfono con cable USB.** Activa la depuración por USB y autoriza la computadora al conectar el teléfono. Con las herramientas de Android instaladas y la terminal en la carpeta del APK, ejecuta estos comandos. La dirección de la app puede seguir en `http://127.0.0.1:8000`.
