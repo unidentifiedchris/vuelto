@@ -14,7 +14,7 @@ from .calendar import next_month, resolve_month
 router = APIRouter(prefix="/movements")
 Kind = Literal["expense", "income"]
 Currency = Literal["VES", "USD"]
-Payment = Literal["Pago móvil", "Transferencia", "Efectivo"]
+Payment = Literal["Pago móvil", "Transferencia", "Efectivo", "Binance"]
 CATEGORIES = {
     "expense": ["Alimentación", "Transporte", "Hogar", "Salud", "Compras", "Entretenimiento", "Otros gastos"],
     "income": ["Sueldo", "Trabajo independiente", "Regalos", "Otros ingresos"],

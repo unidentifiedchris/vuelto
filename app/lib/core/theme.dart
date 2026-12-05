@@ -6,6 +6,8 @@ const green = Color(0xFF0C594E);
 const amber = Color(0xFFF2B84B);
 const paper = Color(0xFFFFFDF6);
 const softGreen = Color(0xFFDBE9DF);
+const softClay = Color(0xFFF7E6E0);
+const clay = Color(0xFFA9503B);
 const muted = Color(0xFF4D645C);
 
 ThemeData buildTheme() {

@@ -58,7 +58,9 @@ class _ReportsScreenState extends State<ReportsScreen> {
         ],
       ),
       const SizedBox(height: 14),
-      RemoteSection(future: _future, retry: () => setState(() => _future = _fetch()), builder: _content),
+      RemoteSection(future: _future, retry: () => setState(() {
+        _future = _fetch();
+      }), builder: _content),
     ],
   );
 

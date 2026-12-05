@@ -81,6 +81,24 @@ def test_movements_isolation_idempotency_filters_export(service):
     assert client.post("/movements", headers=auth, json=movement(amount_minor=1.5)).status_code == 422
 
 
+def test_home_recent_includes_both_currencies(service):
+    client, _ = service
+    auth = register(client, "home@example.com")
+    ves = client.post("/movements", headers=auth, json=movement(currency="VES", amount_minor=1000)).json()
+    usd = client.post("/movements", headers=auth, json=movement(currency="USD", amount_minor=2000)).json()
+    home = client.get("/home", headers=auth, params={"currency": "VES"}).json()
+    assert [row["id"] for row in home["recent"]] == [usd["id"], ves["id"]]
+    assert home["summary"]["balance_minor"] == -1000
+
+
+def test_binance_payment_accepted(service):
+    client, _ = service
+    auth = register(client, "binance@example.com")
+    response = client.post("/movements", headers=auth, json=movement(payment="Binance"))
+    assert response.status_code == 201
+    assert response.json()["payment"] == "Binance"
+
+
 def test_demo_and_pro_reports(service):
     client, path = service
     seed(path)

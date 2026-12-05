@@ -141,7 +141,9 @@ class _MovementEditorState extends State<_MovementEditor> {
                   const SizedBox(height: 12),
                   RemoteSection(
                     future: _categories,
-                    retry: () => setState(() => _categories = widget.service.categories()),
+                    retry: () => setState(() {
+                      _categories = widget.service.categories();
+                    }),
                     builder: (available) => _fields(available[_kind]!, editing),
                   ),
                 ],
@@ -178,7 +180,7 @@ class _MovementEditorState extends State<_MovementEditor> {
         Wrap(
           spacing: 8, runSpacing: 4,
           children: [
-            for (final payment in ['Pago móvil', 'Transferencia', 'Efectivo'])
+            for (final payment in ['Pago móvil', 'Transferencia', 'Efectivo', 'Binance'])
               ChoiceChip(
                 label: Text(payment), selected: _payment == payment,
                 onSelected: _busy ? null : (selected) => setState(() => _payment = selected ? payment : null),

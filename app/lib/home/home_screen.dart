@@ -36,23 +36,20 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) => RefreshIndicator(
     onRefresh: () async {
       final request = _fetch();
-      setState(() => _future = request);
+      setState(() {
+        _future = request;
+      });
       await request.then<void>((_) {}, onError: (Object error) {
         if (mounted) setState(() {});
       });
     },
     child: ListView(
       physics: const AlwaysScrollableScrollPhysics(),
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
       children: [
-        Row(
-          children: [
-            Expanded(child: Text('Este mes', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800))),
-            CurrencyPicker(currency: widget.currency, onChanged: widget.onCurrency),
-          ],
-        ),
-        const SizedBox(height: 14),
-        RemoteSection(future: _future, retry: () => setState(() => _future = _fetch()), builder: _content),
+        RemoteSection(future: _future, retry: () => setState(() {
+          _future = _fetch();
+        }), builder: _content),
       ],
     ),
   );
@@ -69,7 +66,9 @@ class _HomeScreenState extends State<HomeScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        BalanceCard(title: 'Balance del mes', summary: summary, currency: widget.currency),
+        BalanceCard(
+          title: 'Balance del mes', summary: summary, currency: widget.currency, onCurrency: widget.onCurrency,
+        ),
         const SizedBox(height: 16),
 
         if (recent.isEmpty)
@@ -81,6 +80,8 @@ class _HomeScreenState extends State<HomeScreen> {
         if (recent.isNotEmpty) ...[
           const SizedBox(height: 24),
           Text('Movimientos recientes', style: Theme.of(context).textTheme.titleLarge?.copyWith(color: ink)),
+          const SizedBox(height: 2),
+          Text('En bolívares y dólares', style: Theme.of(context).textTheme.bodySmall?.copyWith(color: muted)),
           const SizedBox(height: 10),
           for (final movement in recent)
             Padding(
