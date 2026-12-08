@@ -6,6 +6,7 @@ plugins {
 android {
     namespace = "va.vuelto.app"
     compileSdk = flutter.compileSdkVersion
+    ndkVersion = flutter.ndkVersion
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

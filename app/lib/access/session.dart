@@ -5,15 +5,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import '../core/api.dart';
 
-const _configuredEndpoint = String.fromEnvironment('VUELTO_API');
-
-/// En el emulador de Android, `10.0.2.2` apunta al `localhost` de la PC.
-String get defaultEndpoint {
-  if (_configuredEndpoint.isNotEmpty) return _configuredEndpoint;
-  return defaultTargetPlatform == TargetPlatform.android
-      ? 'http://10.0.2.2:8000'
-      : 'http://127.0.0.1:8000';
-}
+const defaultEndpoint = String.fromEnvironment('VUELTO_API', defaultValue: 'http://127.0.0.1:8000');
 
 class Account {
   Account(Json data)

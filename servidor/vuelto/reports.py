@@ -29,8 +29,8 @@ def home(db: Database, account: Account, currency: Currency):
     date = today()
     db.execute("BEGIN")
     recent = db.execute(
-        f"SELECT {FIELDS} FROM movements WHERE account_id = ? ORDER BY entry_date DESC, id DESC LIMIT 10",
-        (account["id"],),
+        f"SELECT {FIELDS} FROM movements WHERE account_id = ? AND currency = ? ORDER BY entry_date DESC, id DESC LIMIT 5",
+        (account["id"], currency),
     )
     return {
         "today": date.isoformat(), "summary": period(db, account["id"], currency, date.replace(day=1)),

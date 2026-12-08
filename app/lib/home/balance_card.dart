@@ -18,11 +18,10 @@ class Summary {
 }
 
 class BalanceCard extends StatelessWidget {
-  const BalanceCard({super.key, required this.title, required this.summary, required this.currency, this.onCurrency});
+  const BalanceCard({super.key, required this.title, required this.summary, required this.currency});
   final String title;
   final Summary summary;
   final String currency;
-  final ValueChanged<String>? onCurrency;
 
   @override
   Widget build(BuildContext context) => ClipRRect(
@@ -35,14 +34,7 @@ class BalanceCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(title, style: const TextStyle(color: Color(0xFFE0EEE8), fontWeight: FontWeight.w600)),
-                ),
-                if (onCurrency != null) _CurrencyToggle(currency: currency, onChanged: onCurrency!),
-              ],
-            ),
+            Text(title, style: const TextStyle(color: Color(0xFFE0EEE8), fontWeight: FontWeight.w600)),
             const SizedBox(height: 8),
             const Text('Balance', style: TextStyle(color: Colors.white)),
             Text(money(summary.balance, currency), style: tabular.copyWith(
@@ -61,44 +53,6 @@ class BalanceCard extends StatelessWidget {
           ],
         ),
       ),
-    ),
-  );
-}
-
-class _CurrencyToggle extends StatelessWidget {
-  const _CurrencyToggle({required this.currency, required this.onChanged});
-  final String currency;
-  final ValueChanged<String> onChanged;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.all(3),
-    decoration: BoxDecoration(color: const Color(0x33FFFFFF), borderRadius: BorderRadius.circular(999)),
-    child: Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        for (final option in const [('VES', 'Bs.'), ('USD', 'USD')])
-          Semantics(
-            button: true,
-            selected: currency == option.$1,
-            label: 'Balance en ${option.$2}',
-            child: GestureDetector(
-              onTap: () => onChanged(option.$1),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 150),
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
-                decoration: BoxDecoration(
-                  color: currency == option.$1 ? ivory : Colors.transparent,
-                  borderRadius: BorderRadius.circular(999),
-                ),
-                child: Text(option.$2, style: TextStyle(
-                  color: currency == option.$1 ? green : Colors.white,
-                  fontWeight: FontWeight.w700, fontSize: 13,
-                )),
-              ),
-            ),
-          ),
-      ],
     ),
   );
 }

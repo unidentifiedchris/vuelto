@@ -52,9 +52,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
 
   void _refresh() {
     _debounce?.cancel();
-    setState(() {
-      _future = widget.service.list(_query);
-    });
+    setState(() => _future = widget.service.list(_query));
   }
 
   Future<void> _chooseMonth() async {
