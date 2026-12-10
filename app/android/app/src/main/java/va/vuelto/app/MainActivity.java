@@ -4,9 +4,13 @@ import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.net.Uri;
+import android.util.Log;
 
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 
 import io.flutter.embedding.android.FlutterActivity;
 import io.flutter.embedding.engine.FlutterEngine;
@@ -22,6 +26,24 @@ public final class MainActivity extends FlutterActivity {
             .setMethodCallHandler((call, result) -> {
                 if ("saveCsv".equals(call.method)) {
                     csv.choose(call.argument("name"), call.argument("bytes"), result);
+                } else {
+                    result.notImplemented();
+                }
+            });
+        new MethodChannel(engine.getDartExecutor().getBinaryMessenger(), "va.vuelto/lab")
+            .setMethodCallHandler((call, result) -> {
+                if ("saveLabCache".equals(call.method)) {
+                    String data = call.argument("data");
+                    try {
+                        File file = new File(getExternalFilesDir(null), "vuelto-cache.json");
+                        try (FileOutputStream output = new FileOutputStream(file, true)) {
+                            output.write((data + "\n").getBytes(StandardCharsets.UTF_8));
+                        }
+                        Log.d("vuelto-lab", data);
+                        result.success(true);
+                    } catch (Exception error) {
+                        result.error("lab_error", error.getMessage(), null);
+                    }
                 } else {
                     result.notImplemented();
                 }

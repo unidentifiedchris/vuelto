@@ -40,12 +40,13 @@ def home(db: Database, account: Account, currency: Currency):
 
 
 @router.get("/reports")
-def report(db: Database, account: Account, currency: Currency, month: str | None = None):
+def report(db: Database, account: Account, currency: Currency, month: str | None = None, pro: bool = False):
     start = resolve_month(month)
-    pro = account["pro_since"] is not None
+    is_pro = account["pro_since"] is not None or pro
     db.execute("BEGIN")
-    result = {"current": period(db, account["id"], currency, start, categories=pro), "pro": pro}
-    if pro:
+    result = {"current": period(db, account["id"], currency, start, categories=is_pro),
+              "pro": account["pro_since"] is not None}
+    if is_pro:
         previous = (start - timedelta(days=1)).replace(day=1)
         result["previous"] = period(db, account["id"], currency, previous)
         result["balance_change_minor"] = result["current"]["balance_minor"] - result["previous"]["balance_minor"]

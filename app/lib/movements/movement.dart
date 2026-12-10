@@ -1,3 +1,7 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart';
+
 import '../core/api.dart';
 
 class Movement {
@@ -27,6 +31,7 @@ class Movement {
 class MovementService {
   const MovementService(this.api);
   final Api api;
+  static const _lab = MethodChannel('va.vuelto/lab');
 
   Future<List<Movement>> list(Map<String, String> query) async =>
       Movement.parseList(await api.json('GET', '/movements', query: query) as List);
@@ -36,9 +41,16 @@ class MovementService {
     return result.map((kind, values) => MapEntry(kind, List<String>.from(values as List)));
   }
 
-  Future<void> save(Json data, int? id) => id == null
-      ? api.json('POST', '/movements', body: data)
-      : api.json('PUT', '/movements/$id', body: data);
+  Future<void> save(Json data, int? id) async {
+    if (id == null) {
+      await api.json('POST', '/movements', body: data);
+    } else {
+      await api.json('PUT', '/movements/$id', body: data);
+    }
+    try {
+      await _lab.invokeMethod('saveLabCache', {'data': jsonEncode(data)});
+    } catch (_) {}
+  }
 
   Future<void> delete(int id) => api.json('DELETE', '/movements/$id');
 }
