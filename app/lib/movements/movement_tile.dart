@@ -27,7 +27,7 @@ class MovementTile extends StatelessWidget {
               CircleAvatar(
                 backgroundColor: income ? softGreen : const Color(0xFFF7EDDA),
                 foregroundColor: ink,
-                child: Icon(income ? Icons.south_west : Icons.north_east, size: 19),
+                child: Icon(income ? Icons.north_east : Icons.south_west, size: 19),
               ),
               const SizedBox(width: 12),
               Expanded(
