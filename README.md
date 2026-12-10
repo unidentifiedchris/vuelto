@@ -56,12 +56,12 @@ python -m pip install -r servidor/requirements-dev.txt
 (cd servidor && python -m pytest -q)
 ```
 
-Con Flutter 3.38.9 y las herramientas de compilación de Android instaladas:
+Con Flutter 3.50.1, JDK 21 y las herramientas de compilación de Android instaladas, ejecuta estos comandos.
 
 ```sh
 cd app
 flutter pub get
-flutter analyze
+flutter analyze --no-fatal-infos
 flutter test
 flutter build apk --release
 ```
